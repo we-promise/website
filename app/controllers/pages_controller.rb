@@ -7,14 +7,15 @@ require "json"
 
 class PagesController < ApplicationController
   # GET /
-  # Renders the home page and displays the number of GitHub stars for the Sure repository.
-  # The star count is cached for 24 hours to reduce API calls.
-  #
-  # @return [Integer, nil] The number of GitHub stars or nil if fetching fails
+  # Renders the charter home page: the foundation pitch and three commitments.
   def index
-    @stars = Rails.cache.fetch("sure_stargazers_count", expires_in: 72.hours) do
-      fetch_stars_count
-    end
+    render layout: "charter"
+  end
+
+  # GET /brand
+  # Renders the brand guidelines: logo, color, typography and downloadable assets.
+  def brand
+    render layout: "charter"
   end
 
   # GET /tos

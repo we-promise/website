@@ -1,0 +1,174 @@
+<% title "Brand guidelines — Sure" %>
+<% description "The Sure logo, colors, typography and downloadable brand assets." %>
+
+<div class="charter-brand">
+  <header class="charter-header">
+    <%= link_to root_path, class: "charter-logo" do %>
+      <%= image_tag "maybe-logo.svg", alt: "sure.am" %>
+    <% end %>
+    <nav class="charter-nav" aria-label="Main">
+      <%= link_to "Demo", "https://app.sure.am/sessions/new" %>
+      <%= link_to "Docs", "https://docs.sure.am" %>
+      <%= link_to "GitHub", "https://github.com/we-promise/sure" %>
+      <%= link_to "Discord", discord_url %>
+    </nav>
+  </header>
+
+  <section class="charter-brand-hero">
+    <h1 class="charter-h1">Brand guidelines</h1>
+    <p class="charter-updated">Last updated December 30, 2026</p>
+    <a class="charter-cta charter-cta--primary" href="/brand/sure-brand-assets.zip" download>Download assets</a>
+  </section>
+
+  <section class="charter-section" aria-labelledby="brand-logo">
+    <h2 class="charter-section-title" id="brand-logo"><span class="charter-accent">01</span> Logo</h2>
+    <div class="charter-section-body">
+      <div class="charter-stack charter-stack--wide">
+        <p class="charter-lede">Use the sure.am wordmark exactly as supplied. It is drawn lettering, not type: don’t retype it, stretch it, outline it or recolor it outside the lockups below.</p>
+        <div class="charter-actions">
+          <a class="charter-cta charter-cta--outline" href="/brand/sure-am-wordmark-black.svg" download>Wordmark SVG</a>
+          <a class="charter-cta charter-cta--outline" href="/brand/sure-brand-assets.zip" download>All logo assets (zip)</a>
+        </div>
+      </div>
+
+      <div class="charter-stack">
+        <h3 class="charter-h3">Symbol</h3>
+        <div class="charter-symbol">
+          <div class="charter-tile charter-tile--square"><img src="/brand/sure-symbol-color.svg" alt="Sure symbol: su over re"></div>
+          <div class="charter-symbol-body">
+            <p class="charter-copy">The stacked su/re symbol is for square spaces where the wordmark won’t fit: app icons, favicons, avatars. Use the full wordmark everywhere else.</p>
+            <a class="charter-link-strong" href="/brand/sure-symbol-color.svg" download>Symbol SVG ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="charter-stack">
+        <h3 class="charter-h3">Color lockups</h3>
+        <div class="charter-grid-3">
+          <div class="charter-card">
+            <div class="charter-tile charter-tile--white"><img src="/brand/sure-am-wordmark-black.svg" alt="Black wordmark on white"></div>
+            <span class="charter-card-name">Ink on white</span>
+            <p class="charter-spec">The default. Use it unless there’s a reason not to.</p>
+          </div>
+          <div class="charter-card">
+            <div class="charter-tile charter-tile--ink"><img src="/brand/sure-am-wordmark-white.svg" alt="White wordmark on ink"></div>
+            <span class="charter-card-name">White on ink</span>
+            <p class="charter-spec">For dark surfaces and photography.</p>
+          </div>
+          <div class="charter-card">
+            <div class="charter-tile charter-tile--green"><img src="/brand/sure-am-wordmark-white.svg" alt="White wordmark on Sure Green"></div>
+            <span class="charter-card-name">White on Sure Green</span>
+            <p class="charter-spec">Sparingly: one moment per page, never next to green text.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="charter-stack">
+        <h3 class="charter-h3">Clear space</h3>
+        <ul class="charter-rules">
+          <li>Wordmark: keep clear space equal to its own height on every side. Don’t set it smaller than 16px tall on screen or 5mm in print.</li>
+          <li>Symbol: keep clear space equal to a quarter of its width. Don’t set it smaller than 24px.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="charter-section" aria-labelledby="brand-color">
+    <h2 class="charter-section-title" id="brand-color"><span class="charter-accent">02</span> Color</h2>
+    <div class="charter-section-body">
+      <div class="charter-stack">
+        <h3 class="charter-h3">Primary colors</h3>
+        <p class="charter-lede">Mostly ink on white. Green is the one accent: it marks the point we’re making, the numbers and the links. It never means “money went up”.</p>
+      </div>
+      <div class="charter-grid-4">
+        <% [
+          { name: "Ink", hex: "#111111", rgb: "17 17 17", cmyk: "0 0 0 93", pantone: "[TO MATCH]", note: "18.9:1 on white" },
+          { name: "White", hex: "#FFFFFF", rgb: "255 255 255", cmyk: "0 0 0 0", pantone: "—", note: "The page" },
+          { name: "Sure Green", hex: "#0F7B4F", rgb: "15 123 79", cmyk: "88 0 36 52", pantone: "[TO MATCH]", note: "5.3:1 on white" },
+          { name: "Sure Gray", hex: "#5C5C5C", rgb: "92 92 92", cmyk: "0 0 0 64", pantone: "[TO MATCH]", note: "6.7:1 on white" }
+        ].each do |color| %>
+          <div class="charter-card">
+            <div class="charter-swatch" style="background: <%= color[:hex] %>;<%= " box-shadow: inset 0 0 0 1px #e7e7e7;" if color[:hex] == "#FFFFFF" %>"></div>
+            <span class="charter-card-name charter-card-name--display"><%= color[:name] %></span>
+            <p class="charter-spec">HEX <%= color[:hex] %><br>RGB <%= color[:rgb] %><br>CMYK <%= color[:cmyk] %><br>Pantone <%= color[:pantone] %><br><%= color[:note] %></p>
+          </div>
+        <% end %>
+      </div>
+      <div class="charter-stack">
+        <h3 class="charter-h3">Supporting tones</h3>
+        <p class="charter-copy">Body text #3A3A3A and #4A4A4A · struck-out words #6B6B6B · link hover #0A5C3B · hairlines #E7E7E7. CMYK values are converted from screen color; match them on press before printing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="charter-section" aria-labelledby="brand-type">
+    <h2 class="charter-section-title" id="brand-type"><span class="charter-accent">03</span> Typography</h2>
+    <div class="charter-section-body">
+      <div class="charter-face">
+        <h3 class="charter-h3">Bricolage Grotesque</h3>
+        <p class="charter-copy">Headlines, section titles and numerals. ExtraBold (800) for display, tight at −4% tracking; SemiBold (600) for titles. By Mathieu Triay · <%= link_to "Google Fonts", "https://fonts.google.com/specimen/Bricolage+Grotesque" %></p>
+        <span class="charter-specimen charter-specimen--display">Sure / ABC 123</span>
+      </div>
+      <div class="charter-face">
+        <h3 class="charter-h3">Inter</h3>
+        <p class="charter-copy">Body copy, interface and buttons. Regular (400) for reading, SemiBold (600) for buttons and links. Tabular figures for any number. By Rasmus Andersson · <%= link_to "rsms.me/inter", "https://rsms.me/inter/" %></p>
+        <span class="charter-specimen charter-specimen--text">Sure / ABC 123</span>
+      </div>
+      <div class="charter-stack">
+        <h3 class="charter-h3">The strike</h3>
+        <p class="charter-copy">Our one typographic move: say the thing people expect, strike it in gray, then say what we mean in green. Once per page, in the headline.</p>
+        <span class="charter-specimen charter-specimen--strike">nobody’s <s class="charter-strike">training data</s> <span class="charter-accent">business.</span></span>
+      </div>
+      <p class="charter-note">Both typefaces are open source under the SIL Open Font License, free like Sure itself. Get them from their links above; fall back to the system sans-serif.</p>
+    </div>
+  </section>
+
+  <section class="charter-section" aria-labelledby="brand-assets">
+    <h2 class="charter-section-title" id="brand-assets"><span class="charter-accent">04</span> Assets</h2>
+    <div class="charter-section-body">
+      <div class="charter-stack charter-stack--wide">
+        <p class="charter-lede">Master files for press, partners and anyone writing about Sure. PNGs have transparent backgrounds.</p>
+        <div class="charter-actions">
+          <a class="charter-cta charter-cta--primary" href="/brand/sure-brand-assets.zip" download>Download all (zip)</a>
+          <a class="charter-link-strong" href="/brand/sure-brand.md">This page as Markdown</a>
+        </div>
+      </div>
+      <ul class="charter-downloads">
+        <% [
+          [ "Wordmark, ink", "sure-am-wordmark-black" ],
+          [ "Wordmark, white", "sure-am-wordmark-white" ],
+          [ "Symbol, color", "sure-symbol-color" ]
+        ].each do |label, file| %>
+          <li>
+            <%= label %>
+            <span>
+              <a href="/brand/<%= file %>.svg" download>SVG</a>
+              <a href="/brand/<%= file %>.png" download>PNG</a>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="charter-site-footer">
+    <span class="charter-site-footer-tagline">Your money is nobody’s business.</span>
+    <nav aria-label="Product">
+      <strong>Product</strong>
+      <%= link_to "Try a demo", "https://app.sure.am/sessions/new" %>
+      <%= link_to "Self-host it", "https://github.com/we-promise/sure" %>
+      <span class="charter-site-footer-muted">Hosted (soon)</span>
+    </nav>
+    <nav aria-label="Resources">
+      <strong>Resources</strong>
+      <%= link_to "Docs", "https://docs.sure.am" %>
+      <%= link_to "GitHub", "https://github.com/we-promise/sure" %>
+      <%= link_to "Brand", brand_path %>
+    </nav>
+    <nav aria-label="Community">
+      <strong>Community</strong>
+      <%= link_to "Discord", discord_url %>
+    </nav>
+    <span class="charter-site-footer-legal">© 2026 Sure Foundation · a 501(c)(3) non-profit</span>
+  </footer>
+</div>

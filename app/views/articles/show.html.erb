@@ -31,7 +31,7 @@
         "@type": "WebPage",
         "@id": article_url(@article)
       }
-    }.to_json.html_safe
+    }.to_json
     concat(tag.script(json_ld, type: "application/ld+json"))
   end
 %>

@@ -32,7 +32,7 @@
         "@id": article_url(@article)
       }
     }.to_json
-    concat(tag.script(json_ld, type: "application/ld+json"))
+    concat(tag.script(raw(json_escape(json_ld)), type: "application/ld+json"))
   end
 %>
 <div class="max-w-[1140px] mx-auto space-y-4 mt-10">

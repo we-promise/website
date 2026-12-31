@@ -63,13 +63,13 @@
     # If there's only one schema, output it directly.
     # If there are multiple (e.g., Article and VideoObject), output them as a graph.
     if schemas.size == 1
-      concat(tag.script(schemas.first.to_json.html_safe, type: "application/ld+json"))
+      concat(tag.script(json_escape(schemas.first.to_json), type: "application/ld+json"))
     elsif schemas.size > 1
       graph_schema = {
         "@context": "https://schema.org",
         "@graph": schemas
       }
-      concat(tag.script(graph_schema.to_json.html_safe, type: "application/ld+json"))
+      concat(tag.script(json_escape(graph_schema.to_json), type: "application/ld+json"))
     end
   end
 %>
